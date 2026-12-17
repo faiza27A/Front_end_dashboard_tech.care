@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Patient health dashboard for Jessica Taylor.">
+  <title>Tech.Care | Patient Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Tech Care home"><span class="brand-mark">✚</span><span>tech<span class="brand-light">.care</span></span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#" class="nav-link"><span class="nav-icon">▦</span>Overview</a>
+      <a href="#" class="nav-link active"><span class="nav-icon">♙</span>Patients</a>
+      <a href="#" class="nav-link"><span class="nav-icon">▣</span>Schedule</a>
+      <a href="#" class="nav-link"><span class="nav-icon">✉</span>Message</a>
+      <a href="#" class="nav-link"><span class="nav-icon">☷</span>Transactions</a>
+    </nav>
+    <div class="doctor">
+      <img src="https://i.pravatar.cc/80?img=12" alt="Dr. Jose Simmons" class="doctor-avatar">
+      <div><strong>Dr. Jose Simmons</strong><span>General Practitioner</span></div>
+      <span class="doctor-menu" aria-hidden="true">⋮</span>
+    </div>
+  </header>
+
+  <main class="dashboard">
+    <aside class="panel patients-panel">
+      <div class="panel-heading"><h1>Patients</h1><button class="icon-button" aria-label="Search patients">⌕</button></div>
+      <div id="patients-list" class="patients-list">
+        <div class="loading-line">Loading patient…</div>
+      </div>
+    </aside>
+
+    <section class="center-column">
+      <section class="panel history-panel">
+        <h2>Diagnosis History</h2>
+        <div class="chart-card">
+          <div class="chart-heading">
+            <div><h3>Blood Pressure</h3><p>Last 6 months</p></div>
+            <span class="chart-period">Last 6 months⌄</span>
+          </div>
+          <div class="chart-layout">
+            <div class="chart-wrap"><canvas id="blood-pressure-chart" aria-label="Blood pressure history chart"></canvas></div>
+            <div class="bp-summary">
+              <div class="bp-item systolic">
+                <div class="bp-label"><span class="legend-dot"></span> Systolic</div>
+                <strong id="systolic-value">--</strong>
+                <span id="systolic-level" class="bp-status">Loading</span>
+              </div>
+              <div class="bp-divider"></div>
+              <div class="bp-item diastolic">
+                <div class="bp-label"><span class="legend-dot"></span> Diastolic</div>
+                <strong id="diastolic-value">--</strong>
+                <span id="diastolic-level" class="bp-status">Loading</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="vitals-grid">
+          <article class="vital-card respiratory">
+            <div class="vital-illustration">♧</div>
+            <span class="vital-name">Respiratory Rate</span>
+            <strong id="respiratory-value">--</strong>
+            <span class="vital-unit"> breaths/min</span>
+            <span id="respiratory-level" class="vital-status">Loading</span>
+          </article>
+          <article class="vital-card temperature">
+            <div class="vital-illustration">♨</div>
+            <span class="vital-name">Temperature</span>
+            <strong id="temperature-value">--</strong>
+            <span class="vital-unit"> °F</span>
+            <span id="temperature-level" class="vital-status">Loading</span>
+          </article>
+          <article class="vital-card heart">
+            <div class="vital-illustration">♡</div>
+            <span class="vital-name">Heart Rate</span>
+            <strong id="heart-value">--</strong>
+            <span class="vital-unit"> bpm</span>
+            <span id="heart-level" class="vital-status">Loading</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel diagnostic-panel">
+        <h2>Diagnostic List</h2>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Problem/Diagnosis</th><th>Description</th><th>Status</th></tr></thead>
+            <tbody id="diagnostic-rows"><tr><td colspan="3" class="muted">Loading diagnosis…</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <aside class="right-column">
+      <section class="panel profile-panel">
+        <div class="profile-top">
+          <img id="patient-photo" src="https://i.pravatar.cc/160?img=47" alt="Jessica Taylor" class="patient-photo">
+          <h2 id="patient-name">Jessica Taylor</h2>
+        </div>
+        <div class="profile-details">
+          <div class="detail-row"><span class="detail-icon">▣</span><div><span>Date Of Birth</span><strong id="patient-dob">--</strong></div></div>
+          <div class="detail-row"><span class="detail-icon">♀</span><div><span>Gender</span><strong id="patient-gender">--</strong></div></div>
+          <div class="detail-row"><span class="detail-icon">☎</span><div><span>Contact Info.</span><strong id="patient-phone">--</strong></div></div>
+          <div class="detail-row"><span class="detail-icon">☎</span><div><span>Emergency Contacts</span><strong id="patient-emergency">--</strong></div></div>
+          <div class="detail-row"><span class="detail-icon">▤</span><div><span>Insurance Provider</span><strong id="patient-insurance">--</strong></div></div>
+        </div>
+        <button class="profile-button" type="button">Show All Information</button>
+      </section>
+
+      <section class="panel lab-panel">
+        <h2>Lab Results</h2>
+        <ul id="lab-results" class="lab-list"><li class="muted">Loading lab results…</li></ul>
+      </section>
+    </aside>
+  </main>
+  <div id="error-message" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

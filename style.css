@@ -1,0 +1,130 @@
+:root {
+  --ink: #072635;
+  --muted: #707d85;
+  --line: #edf0f2;
+  --page: #f6f7f8;
+  --teal: #01c6b2;
+  --purple: #8b78f9;
+  --pink: #e66fd2;
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 18px 20px 28px; background: var(--page); color: var(--ink); font-family: "Manrope", Arial, sans-serif; font-size: 13px; }
+button { font: inherit; }
+.topbar { min-height: 72px; background: #fff; border-radius: 70px; display: flex; align-items: center; justify-content: space-between; padding: 10px 28px; gap: 22px; margin-bottom: 18px; }
+.brand { display: flex; align-items: center; gap: 9px; color: #072635; font-size: 25px; font-weight: 800; text-decoration: none; letter-spacing: -1.3px; white-space: nowrap; }
+.brand-mark { display: grid; place-items: center; width: 31px; height: 31px; border-radius: 10px; color: white; background: #01c6b2; font-size: 21px; }
+.brand-light { font-weight: 500; }
+.main-nav { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.nav-link { display: flex; align-items: center; gap: 8px; padding: 11px 15px; color: var(--ink); text-decoration: none; border-radius: 30px; font-weight: 700; white-space: nowrap; }
+.nav-link.active { background: #01c6b2; }
+.nav-icon { font-size: 16px; }
+.doctor { display: flex; align-items: center; gap: 10px; min-width: 205px; }
+.doctor-avatar { width: 42px; height: 42px; object-fit: cover; border-radius: 50%; }
+.doctor strong, .doctor span { display: block; }
+.doctor strong { font-size: 12px; }
+.doctor div span { color: var(--muted); font-size: 11px; margin-top: 2px; }
+.doctor-menu { margin-left: auto; font-size: 22px; }
+.dashboard { display: grid; grid-template-columns: minmax(220px, 1.05fr) minmax(440px, 2.2fr) minmax(245px, 1.05fr); gap: 18px; align-items: start; }
+.panel { background: #fff; border-radius: 16px; padding: 20px; box-shadow: 0 2px 10px rgba(20, 50, 60, .025); }
+.panel h1, .panel h2 { font-size: 20px; line-height: 1.3; margin: 0 0 18px; font-weight: 800; letter-spacing: -.4px; }
+.panel-heading { display: flex; align-items: center; justify-content: space-between; }
+.panel-heading h1 { margin-bottom: 15px; }
+.icon-button { border: 0; background: transparent; font-size: 25px; color: var(--ink); cursor: default; }
+.patients-panel { padding: 20px 0 12px; overflow: hidden; }
+.patients-panel .panel-heading { padding: 0 20px; }
+.patients-list { max-height: calc(100vh - 160px); overflow: auto; }
+.patient-row { display: flex; align-items: center; gap: 11px; padding: 11px 17px; min-height: 68px; }
+.patient-row.selected { background: #dff7f5; }
+.patient-row img { width: 43px; height: 43px; border-radius: 50%; object-fit: cover; }
+.patient-copy { min-width: 0; flex: 1; }
+.patient-copy strong, .patient-copy span { display: block; }
+.patient-copy strong { font-size: 12px; white-space: nowrap; }
+.patient-copy span { font-size: 10px; color: var(--muted); margin-top: 3px; }
+.patient-more { font-size: 19px; color: var(--muted); }
+.center-column, .right-column { display: grid; gap: 18px; }
+.history-panel { padding-bottom: 18px; }
+.chart-card { background: #f4f0fe; border-radius: 12px; padding: 16px 17px 13px; }
+.chart-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px; }
+.chart-heading h3 { margin: 0; font-size: 14px; }
+.chart-heading p { margin: 4px 0 0; color: var(--muted); font-size: 10px; }
+.chart-period { font-size: 10px; color: #52636d; }
+.chart-layout { display: grid; grid-template-columns: minmax(0, 1fr) 120px; gap: 13px; align-items: center; }
+.chart-wrap { height: 190px; min-width: 0; }
+.bp-summary { display: grid; gap: 9px; }
+.bp-item strong { display: block; font-size: 20px; margin: 4px 0 2px; }
+.bp-label { font-size: 11px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+.legend-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--pink); display: inline-block; }
+.diastolic .legend-dot { background: var(--purple); }
+.bp-status { color: #596873; font-size: 10px; }
+.bp-divider { height: 1px; background: #d8d3e7; }
+.vitals-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; margin-top: 17px; }
+.vital-card { border-radius: 12px; padding: 15px 14px; min-height: 158px; display: flex; flex-direction: column; align-items: flex-start; }
+.respiratory { background: #e0f3fa; }
+.temperature { background: #ffe5e9; }
+.heart { background: #ffe6f1; }
+.vital-illustration { width: 62px; height: 62px; display: grid; place-items: center; border-radius: 50%; background: rgba(255,255,255,.68); font-size: 31px; margin-bottom: 8px; }
+.vital-name { font-size: 10px; font-weight: 700; }
+.vital-card strong { font-size: 23px; margin-top: 4px; }
+.vital-unit { color: #53636d; font-size: 10px; }
+.vital-status { font-size: 10px; margin-top: 8px; color: #53636d; }
+.diagnostic-panel { padding-bottom: 8px; }
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; min-width: 420px; text-align: left; }
+thead { background: #f6f7f8; }
+th { padding: 12px 13px; font-size: 10px; font-weight: 800; }
+td { padding: 13px; border-bottom: 1px solid var(--line); font-size: 10px; line-height: 1.5; }
+td:first-child { font-weight: 700; }
+.status-pill { display: inline-block; padding: 5px 10px; background: #e9f1f4; border-radius: 20px; white-space: nowrap; }
+.profile-panel { text-align: center; padding: 24px 18px 20px; }
+.patient-photo { width: 145px; height: 145px; object-fit: cover; border-radius: 50%; margin: 0 auto 13px; }
+.profile-top h2 { margin: 0 0 22px; font-size: 18px; }
+.profile-details { display: grid; gap: 17px; text-align: left; }
+.detail-row { display: flex; align-items: center; gap: 11px; }
+.detail-icon { width: 34px; height: 34px; flex: 0 0 34px; display: grid; place-items: center; border-radius: 50%; background: #f0f2f4; font-size: 16px; }
+.detail-row div span, .detail-row div strong { display: block; }
+.detail-row div span { font-size: 9px; color: var(--muted); margin-bottom: 3px; }
+.detail-row div strong { font-size: 10px; overflow-wrap: anywhere; }
+.profile-button { margin-top: 23px; border: 0; background: #01c6b2; color: #072635; border-radius: 22px; padding: 10px 20px; font-weight: 800; font-size: 10px; }
+.lab-panel h2 { margin-bottom: 14px; }
+.lab-list { list-style: none; margin: 0; padding: 0; }
+.lab-list li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 9px; font-size: 10px; }
+.lab-list li:nth-child(odd) { background: #f6f7f8; }
+.lab-download { font-size: 16px; }
+.muted, .loading-line { color: var(--muted); font-size: 11px; }
+.loading-line { padding: 14px 20px; }
+.toast { display: none; position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: #203b46; color: #fff; padding: 11px 18px; border-radius: 8px; z-index: 5; }
+.toast.show { display: block; }
+@media (max-width: 1180px) {
+  body { padding: 12px; }
+  .topbar { border-radius: 24px; flex-wrap: wrap; }
+  .dashboard { grid-template-columns: 230px minmax(400px, 1fr); }
+  .right-column { grid-column: 2; grid-template-columns: 1fr 1fr; }
+  .doctor { min-width: 180px; }
+}
+@media (max-width: 760px) {
+  body { padding: 9px; }
+  .topbar { padding: 14px; gap: 12px; }
+  .brand { font-size: 22px; }
+  .main-nav { order: 3; width: 100%; overflow-x: auto; justify-content: flex-start; }
+  .nav-link { padding: 9px 12px; font-size: 11px; }
+  .doctor { min-width: 0; }
+  .doctor div { display: none; }
+  .dashboard { grid-template-columns: 1fr; gap: 13px; }
+  .patients-panel { order: 2; }
+  .center-column { order: 1; }
+  .right-column { order: 3; grid-column: auto; grid-template-columns: 1fr; }
+  .patients-list { max-height: 260px; }
+  .chart-layout { grid-template-columns: minmax(0, 1fr) 100px; }
+  .chart-wrap { height: 175px; }
+  .vitals-grid { gap: 8px; }
+  .vital-card { padding: 12px 9px; }
+  .vital-illustration { width: 48px; height: 48px; font-size: 25px; }
+  .vital-card strong { font-size: 19px; }
+}
+@media (max-width: 390px) {
+  .chart-layout { grid-template-columns: 1fr; }
+  .bp-summary { grid-template-columns: 1fr 1fr; }
+  .bp-divider { display: none; }
+  .vitals-grid { grid-template-columns: 1fr; }
+  .vital-card { min-height: 125px; }
+}
